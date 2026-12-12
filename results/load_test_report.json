@@ -1,0 +1,54 @@
+{
+  "total_requests": 500,
+  "concurrency": 8,
+  "qps": 483.0,
+  "e2e_http_latency": {
+    "P50_ms": 9.12,
+    "P95_ms": 19.72,
+    "P99_ms": 27.37
+  },
+  "server_stage_mean_ms": {
+    "recall_ms": 0.769,
+    "prerank_ms": 0.327,
+    "finerank_onnx_ms": 1.757,
+    "rerank_mmr_ms": 0.963,
+    "total_ms": 3.822
+  },
+  "sample_user_1_top5": [
+    {
+      "rank": 1,
+      "item_id": 1,
+      "title": "Toy Story (1995)",
+      "genres": "Animation|Children's|Comedy",
+      "pred_ctr": 0.99
+    },
+    {
+      "rank": 2,
+      "item_id": 2028,
+      "title": "Sleeping Beauty (1959)",
+      "genres": "Animation|Children's|Musical",
+      "pred_ctr": 0.9837
+    },
+    {
+      "rank": 3,
+      "item_id": 316,
+      "title": "Shawshank Redemption, The (1994)",
+      "genres": "Drama",
+      "pred_ctr": 0.9363
+    },
+    {
+      "rank": 4,
+      "item_id": 2013,
+      "title": "Little Mermaid, The (1989)",
+      "genres": "Animation|Children's|Comedy|Musical|Romance",
+      "pred_ctr": 0.9801
+    },
+    {
+      "rank": 5,
+      "item_id": 585,
+      "title": "Aladdin (1992)",
+      "genres": "Animation|Children's|Comedy|Musical",
+      "pred_ctr": 0.9834
+    }
+  ]
+}

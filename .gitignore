@@ -1,0 +1,18 @@
+# Python / Environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw & Processed Datasets (reproducible via pipeline/01_prepare_data.py)
+data/
+
+# Heavy Model Checkpoints, Faiss Indices & ONNX Binaries (reproducible via pipeline/)
+artifacts/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,34 @@
+{
+  "Swing_I2I": {
+    "Recall@50": 0.1806,
+    "HitRate@50": 0.7156,
+    "Coverage@50": 0.2753,
+    "Recall@100": 0.2848,
+    "HitRate@100": 0.8445,
+    "Coverage@100": 0.3479
+  },
+  "DSSM_TwoTower_LogQ": {
+    "Recall@50": 0.211,
+    "HitRate@50": 0.6666,
+    "Coverage@50": 0.7015,
+    "Recall@100": 0.3244,
+    "HitRate@100": 0.7952,
+    "Coverage@100": 0.7984
+  },
+  "MIND_MultiInterest": {
+    "Recall@50": 0.1742,
+    "HitRate@50": 0.6659,
+    "Coverage@50": 0.6892,
+    "Recall@100": 0.2753,
+    "HitRate@100": 0.8061,
+    "Coverage@100": 0.7641
+  },
+  "MultiChannel_RRF_Fusion": {
+    "Recall@50": 0.2222,
+    "HitRate@50": 0.7359,
+    "Coverage@50": 0.642,
+    "Recall@100": 0.3389,
+    "HitRate@100": 0.872,
+    "Coverage@100": 0.7484
+  }
+}

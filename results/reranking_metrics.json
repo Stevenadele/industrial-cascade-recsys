@@ -1,0 +1,23 @@
+{
+  "Greedy_DIN_Top10": {
+    "HitRate@10": 0.34,
+    "NDCG@10": 0.0628,
+    "ILD@10": 0.5888,
+    "Unique_Genres@10": 2.43,
+    "Max_Consec_SameGenre": 5.84
+  },
+  "MMR_Lambda_0.75": {
+    "HitRate@10": 0.341,
+    "NDCG@10": 0.0655,
+    "ILD@10": 0.676,
+    "Unique_Genres@10": 2.94,
+    "Max_Consec_SameGenre": 4.98
+  },
+  "MMR_0.55_Plus_Window": {
+    "HitRate@10": 0.35,
+    "NDCG@10": 0.0643,
+    "ILD@10": 0.6967,
+    "Unique_Genres@10": 3.25,
+    "Max_Consec_SameGenre": 3.88
+  }
+}
