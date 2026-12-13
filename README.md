@@ -176,7 +176,7 @@ industrial-cascade-recsys/
 ### 1. 安装依赖（推荐使用 `uv`）
 
 ```bash
-git clone https://github.com/<your-username>/industrial-cascade-recsys.git
+git clone https://github.com/Stevenadele/industrial-cascade-recsys.git
 cd industrial-cascade-recsys
 
 uv venv --python 3.12 .venv
