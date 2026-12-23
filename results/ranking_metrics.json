@@ -4,38 +4,38 @@
     "PreRank_Recall@50": 0.2024,
     "PreRank_HitRate@50": 0.6624,
     "Top200_to_Top50_Retention": 0.4282,
-    "Avg_Latency_ms": 0.094
+    "Avg_Latency_ms": 0.088
   },
   "FineRanking": {
     "DeepFM_Baseline": {
-      "AUC": 0.8607,
-      "GAUC": 0.8566,
-      "LogLoss": 0.3687,
+      "AUC": 0.8609,
+      "GAUC": 0.8568,
+      "LogLoss": 0.3659,
       "NDCG@10": 0.7461,
-      "Train_Time_s": 7.2
+      "Train_Time_s": 245.9
     },
     "DCNv2_LowRankMix": {
-      "AUC": 0.8621,
-      "GAUC": 0.8572,
-      "LogLoss": 0.3665,
-      "NDCG@10": 0.7434,
-      "Train_Time_s": 7.5
+      "AUC": 0.8634,
+      "GAUC": 0.8583,
+      "LogLoss": 0.364,
+      "NDCG@10": 0.7452,
+      "Train_Time_s": 226.1
     },
     "DIN_TargetAttention": {
-      "AUC": 0.8781,
-      "GAUC": 0.873,
-      "LogLoss": 0.3478,
-      "NDCG@10": 0.7727,
-      "Train_Time_s": 304.8
+      "AUC": 0.8863,
+      "GAUC": 0.8794,
+      "LogLoss": 0.3385,
+      "NDCG@10": 0.7877,
+      "Train_Time_s": 359.3
     },
     "PLE_MultiTask_CTR_CVR": {
-      "AUC": 0.8665,
-      "GAUC": 0.8611,
-      "LogLoss": 0.3627,
-      "NDCG@10": 0.7497,
-      "CVR_AUC": 0.8556,
-      "CVR_GAUC": 0.8483,
-      "Train_Time_s": 180.5
+      "AUC": 0.8679,
+      "GAUC": 0.8623,
+      "LogLoss": 0.3619,
+      "NDCG@10": 0.7468,
+      "CVR_AUC": 0.8603,
+      "CVR_GAUC": 0.8512,
+      "Train_Time_s": 186.2
     }
   }
 }

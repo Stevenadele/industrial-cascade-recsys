@@ -1,23 +1,23 @@
 {
   "Greedy_DIN_Top10": {
-    "HitRate@10": 0.34,
-    "NDCG@10": 0.0628,
-    "ILD@10": 0.5888,
-    "Unique_Genres@10": 2.43,
-    "Max_Consec_SameGenre": 5.84
+    "HitRate@10": 0.335,
+    "NDCG@10": 0.0639,
+    "ILD@10": 0.5784,
+    "Unique_Genres@10": 2.42,
+    "Max_Consec_SameGenre": 5.93
   },
   "MMR_Lambda_0.75": {
-    "HitRate@10": 0.341,
+    "HitRate@10": 0.356,
     "NDCG@10": 0.0655,
-    "ILD@10": 0.676,
-    "Unique_Genres@10": 2.94,
-    "Max_Consec_SameGenre": 4.98
+    "ILD@10": 0.6746,
+    "Unique_Genres@10": 2.91,
+    "Max_Consec_SameGenre": 4.99
   },
   "MMR_0.55_Plus_Window": {
-    "HitRate@10": 0.35,
-    "NDCG@10": 0.0643,
-    "ILD@10": 0.6967,
-    "Unique_Genres@10": 3.25,
+    "HitRate@10": 0.356,
+    "NDCG@10": 0.0658,
+    "ILD@10": 0.6949,
+    "Unique_Genres@10": 3.23,
     "Max_Consec_SameGenre": 3.88
   }
 }

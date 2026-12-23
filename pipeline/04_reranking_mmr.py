@@ -222,6 +222,10 @@ def main():
                 (item_store[str(c)]["item_avg_rating"] - dense_stats["item_avg_rating"]["mean"]) / dense_stats["item_avg_rating"]["std"]
                 for c in cands
             ]
+            i_hrs = [
+                (item_store[str(c)]["item_high_rating_rate"] - dense_stats["item_high_rating_rate"]["mean"]) / dense_stats["item_high_rating_rate"]["std"]
+                for c in cands
+            ]
             ug_affs = [
                 (g_dist.get(str(item_store[str(c)]["primary_genre_id"]), 0.0) - dense_stats["user_genre_affinity"]["mean"])
                 / dense_stats["user_genre_affinity"]["std"]
@@ -241,6 +245,7 @@ def main():
                 "user_avg_rating": torch.full((n,), u_rat, dtype=torch.float32, device=device),
                 "item_pop_log": torch.tensor(i_pops, dtype=torch.float32, device=device),
                 "item_avg_rating": torch.tensor(i_rats, dtype=torch.float32, device=device),
+                "item_high_rating_rate": torch.tensor(i_hrs, dtype=torch.float32, device=device),
                 "user_genre_affinity": torch.tensor(ug_affs, dtype=torch.float32, device=device),
                 "hist_items": torch.tensor([uf["hist_items"]] * n, dtype=torch.long, device=device),
                 "hist_genres": torch.tensor([uf["hist_genres"]] * n, dtype=torch.long, device=device),

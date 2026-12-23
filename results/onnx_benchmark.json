@@ -1,29 +1,29 @@
 {
   "PyTorch_CPU_FP32": {
-    "Size_MB": 1.051,
-    "P50_ms": 2.053,
-    "P95_ms": 2.355,
-    "P99_ms": 2.574,
-    "Mean_ms": 2.094,
+    "Size_MB": 1.052,
+    "P50_ms": 1.557,
+    "P95_ms": 1.725,
+    "P99_ms": 2.841,
+    "Mean_ms": 1.596,
     "Speedup": 1.0,
     "Mean_Abs_Diff": 0.0
   },
   "ONNX_Runtime_FP32": {
-    "Size_MB": 1.071,
-    "P50_ms": 0.591,
-    "P95_ms": 0.795,
-    "P99_ms": 1.142,
-    "Mean_ms": 0.63,
-    "Speedup": 3.47,
+    "Size_MB": 1.073,
+    "P50_ms": 0.584,
+    "P95_ms": 0.666,
+    "P99_ms": 0.716,
+    "Mean_ms": 0.596,
+    "Speedup": 2.67,
     "Mean_Abs_Diff": 0.0
   },
   "ONNX_Runtime_INT8": {
-    "Size_MB": 0.345,
-    "P50_ms": 0.558,
-    "P95_ms": 0.744,
-    "P99_ms": 1.093,
-    "Mean_ms": 0.597,
-    "Speedup": 3.68,
-    "Mean_Abs_Diff": 0.007637
+    "Size_MB": 0.346,
+    "P50_ms": 0.549,
+    "P95_ms": 0.637,
+    "P99_ms": 0.876,
+    "Mean_ms": 0.566,
+    "Speedup": 2.84,
+    "Mean_Abs_Diff": 0.013627
   }
 }

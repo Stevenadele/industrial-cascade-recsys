@@ -196,6 +196,17 @@ def main():
     item_cnt = train_pos_df.groupby("item_id").size().to_dict()
     item_mean_r = train_pos_df.groupby("item_id")["rating"].mean().to_dict()
 
+    # Bayesian-smoothed item high-rating rate (rating >= 4) strictly on TRAIN split
+    # Formula: (high_cnt + m * global_high_rate) / (total_cnt + m), m=10 prevents cold-item variance
+    SMOOTH_M = 10.0
+    train_pos_df["is_high"] = (train_pos_df["rating"] >= 4).astype(np.float32)
+    global_high_rate = float(train_pos_df["is_high"].mean())
+    item_high_cnt = train_pos_df.groupby("item_id")["is_high"].sum().to_dict()
+    item_high_rate = {
+        iid: (item_high_cnt.get(iid, 0.0) + SMOOTH_M * global_high_rate) / (cnt + SMOOTH_M)
+        for iid, cnt in item_cnt.items()
+    }
+
     # User-genre affinity strictly from train split
     user_genre_counts = defaultdict(Counter)
     for uid, iid in zip(train_pos_df["user_id"], train_pos_df["item_id"]):
@@ -227,6 +238,7 @@ def main():
         u_rat_arr = np.empty(total, dtype=np.float32)
         i_pop_arr = np.empty(total, dtype=np.float32)
         i_rat_arr = np.empty(total, dtype=np.float32)
+        i_hr_arr = np.empty(total, dtype=np.float32)
         ug_aff_arr = np.empty(total, dtype=np.float32)
 
         hist_i_arr = np.empty((total, MAX_SEQ_LEN), dtype=np.int64)
@@ -268,6 +280,7 @@ def main():
             u_rat_arr[cursor] = u_mr
             i_pop_arr[cursor] = np.log1p(item_cnt.get(iid, 0))
             i_rat_arr[cursor] = item_mean_r.get(iid, global_mean_rating)
+            i_hr_arr[cursor] = item_high_rate.get(iid, global_high_rate)
             ug_aff_arr[cursor] = (ug_c[g_id] / u_c) if u_c > 0 else 0.0
             hist_i_arr[cursor] = seq_i
             hist_g_arr[cursor] = seq_g
@@ -308,6 +321,7 @@ def main():
                 u_rat_arr[cursor] = u_mr
                 i_pop_arr[cursor] = np.log1p(item_cnt.get(neg_iid, 0))
                 i_rat_arr[cursor] = item_mean_r.get(neg_iid, global_mean_rating)
+                i_hr_arr[cursor] = item_high_rate.get(neg_iid, global_high_rate)
                 ug_aff_arr[cursor] = (ug_c[ng_id] / u_c) if u_c > 0 else 0.0
                 hist_i_arr[cursor] = seq_i
                 hist_g_arr[cursor] = seq_g
@@ -328,6 +342,7 @@ def main():
             "user_avg_rating": u_rat_arr,
             "item_pop_log": i_pop_arr,
             "item_avg_rating": i_rat_arr,
+            "item_high_rating_rate": i_hr_arr,
             "user_genre_affinity": ug_aff_arr,
             "hist_items": hist_i_arr,
             "hist_genres": hist_g_arr,
@@ -347,6 +362,7 @@ def main():
         "user_avg_rating",
         "item_pop_log",
         "item_avg_rating",
+        "item_high_rating_rate",
         "user_genre_affinity",
     ]
     dense_stats = {}
@@ -402,6 +418,7 @@ def main():
             "decade_id": int(itf["decade_id"]),
             "item_pop_log": float(np.log1p(item_cnt.get(iid, 0))),
             "item_avg_rating": float(item_mean_r.get(iid, global_mean_rating)),
+            "item_high_rating_rate": float(item_high_rate.get(iid, global_high_rate)),
             "train_count": int(item_cnt.get(iid, 0)),
         }
 

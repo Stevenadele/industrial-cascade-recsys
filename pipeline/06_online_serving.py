@@ -236,6 +236,10 @@ def recommend(
             [(item_store[str(c)]["item_avg_rating"] - dense_stats["item_avg_rating"]["mean"]) / dense_stats["item_avg_rating"]["std"] for c in cands_50],
             dtype=np.float32,
         ),
+        "item_high_rating_rate": np.array(
+            [(item_store[str(c)]["item_high_rating_rate"] - dense_stats["item_high_rating_rate"]["mean"]) / dense_stats["item_high_rating_rate"]["std"] for c in cands_50],
+            dtype=np.float32,
+        ),
         "user_genre_affinity": np.array(
             [
                 (g_dist.get(str(item_store[str(c)]["primary_genre_id"]), 0.0) - dense_stats["user_genre_affinity"]["mean"])

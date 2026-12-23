@@ -1,54 +1,54 @@
 {
   "total_requests": 500,
   "concurrency": 8,
-  "qps": 483.0,
+  "qps": 477.5,
   "e2e_http_latency": {
-    "P50_ms": 9.12,
-    "P95_ms": 19.72,
-    "P99_ms": 27.37
+    "P50_ms": 7.42,
+    "P95_ms": 15.9,
+    "P99_ms": 19.08
   },
   "server_stage_mean_ms": {
-    "recall_ms": 0.769,
-    "prerank_ms": 0.327,
-    "finerank_onnx_ms": 1.757,
-    "rerank_mmr_ms": 0.963,
-    "total_ms": 3.822
+    "recall_ms": 0.56,
+    "prerank_ms": 0.187,
+    "finerank_onnx_ms": 1.194,
+    "rerank_mmr_ms": 0.797,
+    "total_ms": 2.743
   },
   "sample_user_1_top5": [
     {
       "rank": 1,
-      "item_id": 1,
-      "title": "Toy Story (1995)",
-      "genres": "Animation|Children's|Comedy",
-      "pred_ctr": 0.99
+      "item_id": 361,
+      "title": "Lion King, The (1994)",
+      "genres": "Animation|Children's|Musical",
+      "pred_ctr": 0.9934
     },
     {
       "rank": 2,
-      "item_id": 2028,
-      "title": "Sleeping Beauty (1959)",
-      "genres": "Animation|Children's|Musical",
-      "pred_ctr": 0.9837
-    },
-    {
-      "rank": 3,
       "item_id": 316,
       "title": "Shawshank Redemption, The (1994)",
       "genres": "Drama",
-      "pred_ctr": 0.9363
+      "pred_ctr": 0.9423
+    },
+    {
+      "rank": 3,
+      "item_id": 1,
+      "title": "Toy Story (1995)",
+      "genres": "Animation|Children's|Comedy",
+      "pred_ctr": 0.9899
     },
     {
       "rank": 4,
       "item_id": 2013,
       "title": "Little Mermaid, The (1989)",
       "genres": "Animation|Children's|Comedy|Musical|Romance",
-      "pred_ctr": 0.9801
+      "pred_ctr": 0.9816
     },
     {
       "rank": 5,
-      "item_id": 585,
-      "title": "Aladdin (1992)",
-      "genres": "Animation|Children's|Comedy|Musical",
-      "pred_ctr": 0.9834
+      "item_id": 353,
+      "title": "Forrest Gump (1994)",
+      "genres": "Comedy|Romance|War",
+      "pred_ctr": 0.92
     }
   ]
 }
